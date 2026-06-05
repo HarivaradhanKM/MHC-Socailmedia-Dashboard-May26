@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHC Digital Media — Social Media Performance Report | May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink: #0a0e1a;
+  --sky: #0048a8;
+  --sky-light: #1a6aff;
+  --gold: #f0b429;
+  --gold-light: #ffe08a;
+  --cloud: #f4f7ff;
+  --white: #ffffff;
+  --muted: #6b7a99;
+  --border: #dce4f5;
+  --green: #00c37a;
+  --red: #ff4757;
+  --surface: #f8faff;
+  --card: #ffffff;
+  --gradient-hero: linear-gradient(135deg, #0a0e1a 0%, #0c2461 50%, #0048a8 100%);
+  --shadow-card: 0 2px 16px rgba(0,72,168,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-hover: 0 8px 32px rgba(0,72,168,0.16), 0 2px 8px rgba(0,0,0,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink);line-height:1.6}
+h1,h2{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em}
+/* ===== HEADER ===== */
+.header{background:var(--gradient-hero);color:white;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.header-inner{max-width:1280px;margin:0 auto;padding:48px 32px 40px;position:relative;z-index:1}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px}
+.header-badge span{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px);letter-spacing:0.04em;line-height:1;margin-bottom:12px}
+.header h1 span{color:var(--gold)}
+.header-sub{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:32px;max-width:600px}
+.header-meta{display:flex;gap:32px;flex-wrap:wrap}
+.header-meta-item{display:flex;flex-direction:column;gap:2px}
+.header-meta-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.5)}
+.header-meta-value{font-size:15px;font-weight:600;color:white}
+/* ===== NAV ===== */
+.nav-wrap{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-tab{flex-shrink:0;padding:16px 20px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit}
+.nav-tab:hover{color:var(--sky)}
+.nav-tab.active{color:var(--sky);border-bottom-color:var(--sky);font-weight:700}
+/* ===== MAIN & SECTIONS ===== */
+.main{max-width:1280px;margin:0 auto;padding:32px}
+.section{display:none}
+.section.active{display:block}
+.fade-in{animation:fadeIn 0.4s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.section-heading h2{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;color:var(--ink)}
+.section-heading p{font-size:13px;color:var(--muted)}
+/* ===== KPI CARDS ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow-card);transition:all 0.25s;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sky);border-radius:16px 16px 0 0}
+.kpi-card.gold::before{background:var(--gold)}
+.kpi-card.green::before{background:var(--green)}
+.kpi-card.red::before{background:var(--red)}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.kpi-label{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.kpi-value{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--ink);line-height:1;margin-bottom:4px}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.kpi-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:100px;margin-top:8px}
+.kpi-badge.up{background:#e8faf2;color:var(--green)}
+.kpi-badge.warn{background:#fff3cd;color:#92400e}
+.kpi-badge.neutral{background:#f0f4ff;color:var(--sky)}
+.kpi-badge.down{background:#fee2e2;color:var(--red)}
+/* ===== CARDS ===== */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow-card);margin-bottom:24px}
+.card-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title .dot{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:24px}
+/* ===== TABLES ===== */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--ink);color:white;padding:12px 16px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--border);color:var(--ink);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f0f5ff}
+tr.highlight td{background:#e8f0ff}
+.tfoot td{background:var(--ink);color:white;font-weight:700}
+.badge-tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.tag-blue{background:#dbeafe;color:#1d4ed8}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-gold{background:#fef3c7;color:#92400e}
+.tag-red{background:#fee2e2;color:#991b1b}
+.tag-purple{background:#ede9fe;color:#5b21b6}
+.tag-gray{background:#f3f4f6;color:#374151}
+/* ===== CHARTS ===== */
+.chart-box{position:relative;height:280px}
+.chart-box-tall{position:relative;height:340px}
+/* ===== INSIGHT CARDS ===== */
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
+.insight-card{border-radius:14px;padding:20px;display:flex;gap:16px;align-items:flex-start;border:1px solid var(--border);background:white}
+.insight-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.insight-icon.blue{background:#dbeafe}
+.insight-icon.green{background:#d1fae5}
+.insight-icon.gold{background:#fef3c7}
+.insight-icon.red{background:#fee2e2}
+.insight-icon.purple{background:#ede9fe}
+.insight-body h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.insight-body p{font-size:13px;color:var(--muted);line-height:1.5}
+/* ===== PROGRESS BARS ===== */
+.progress-item{margin-bottom:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.progress-label .name{font-weight:600;color:var(--ink)}
+.progress-label .val{color:var(--muted);font-family:'DM Mono',monospace}
+.progress-track{height:8px;background:var(--border);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;border-radius:100px;background:var(--sky);transition:width 1s ease}
+.progress-fill.gold{background:var(--gold)}
+.progress-fill.green{background:var(--green)}
+.progress-fill.red{background:var(--red)}
+/* ===== RECOMMENDATION CARDS ===== */
+.rec-card{background:white;border:1px solid var(--border);border-left:4px solid var(--sky);border-radius:0 12px 12px 0;padding:20px 24px;margin-bottom:12px}
+.rec-card.gold{border-left-color:var(--gold)}
+.rec-card.green{border-left-color:var(--green)}
+.rec-card.red{border-left-color:var(--red)}
+.rec-card h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.rec-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.rec-tag{display:inline-block;padding:2px 10px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.rec-tag.priority{background:#fee2e2;color:#991b1b}
+.rec-tag.strength{background:#d1fae5;color:#065f46}
+.rec-tag.optimize{background:#dbeafe;color:#1d4ed8}
+.rec-tag.opportunity{background:#fef3c7;color:#92400e}
+/* ===== SWOT ===== */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.swot-box{padding:20px;border-radius:14px}
+.swot-box h4{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.swot-box ul{list-style:none}
+.swot-box ul li{font-size:13px;padding:4px 0 4px 16px;position:relative;color:var(--ink)}
+.swot-box ul li::before{content:'→';position:absolute;left:0;font-weight:700}
+.swot-box.s{background:#f0fdf4;border:1px solid #bbf7d0}
+.swot-box.s h4,.swot-box.s ul li::before{color:#15803d}
+.swot-box.w{background:#fff7ed;border:1px solid #fed7aa}
+.swot-box.w h4,.swot-box.w ul li::before{color:#c2410c}
+.swot-box.o{background:#eff6ff;border:1px solid #bfdbfe}
+.swot-box.o h4,.swot-box.o ul li::before{color:#1d4ed8}
+.swot-box.t{background:#fdf4ff;border:1px solid #e9d5ff}
+.swot-box.t h4,.swot-box.t ul li::before{color:#7e22ce}
+/* ===== EXEC HERO ===== */
+.exec-hero{background:var(--gradient-hero);border-radius:20px;padding:36px;color:white;margin-bottom:28px;position:relative;overflow:hidden}
+.exec-hero::after{content:'✈';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:120px;opacity:0.06}
+.exec-hero h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em;color:var(--gold);margin-bottom:8px}
+.exec-hero p{font-size:15px;color:rgba(255,255,255,0.85);line-height:1.7;max-width:720px}
+/* ===== STATUS GRID ===== */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.status-item{padding:16px 20px;border-radius:12px;border:1px solid var(--border);background:white}
+.status-item .label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.status-item .val{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--ink)}
+.status-item .sub{font-size:11px;color:var(--muted);margin-top:2px}
+/* ===== FOOTER ===== */
+.footer{background:var(--ink);color:rgba(255,255,255,0.5);text-align:center;padding:24px 32px;font-size:12px;margin-top:48px}
+.footer strong{color:white}
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .header-inner{padding:32px 20px 28px}
+  .main{padding:20px}
+  .nav-inner{padding:0 16px}
+  .kpi-value{font-size:34px}
+  .swot-grid{grid-template-columns:1fr}
+}
+.divider{border:none;border-top:1px solid var(--border);margin:24px 0}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge"><span></span> Monthly Report — May 2026</div>
+    <h1>MHC <span>Digital</span><br>Media Report</h1>
+    <p class="header-sub">Comprehensive social media performance analysis across Instagram, Facebook, LinkedIn, Paid Ads, Google My Business, and YouTube for the MHC portfolio.</p>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <div class="header-meta-label">Reporting Period</div>
+        <div class="header-meta-value">01 May 2026 – 31 May 2026</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="header-meta-label">Total Pages Managed</div>
+        <div class="header-meta-value">16 IG · 16 FB · 4 LI</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="header-meta-label">Total Ad Spend</div>
+        <div class="header-meta-value">₹2,27,461.73</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="header-meta-label">Total Leads Generated</div>
+        <div class="header-meta-value">1,774</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="header-meta-label">Prepared By</div>
+        <div class="header-meta-value">MHC Digital Media Team</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showSection('overview',this)">📊 Overview</button>
+    <button class="nav-tab" onclick="showSection('instagram',this)">📸 Instagram</button>
+    <button class="nav-tab" onclick="showSection('facebook',this)">📘 Facebook</button>
+    <button class="nav-tab" onclick="showSection('linkedin',this)">💼 LinkedIn</button>
+    <button class="nav-tab" onclick="showSection('ads',this)">🎯 Paid Ads</button>
+    <button class="nav-tab" onclick="showSection('gmb',this)">📍 Google & YouTube</button>
+    <button class="nav-tab" onclick="showSection('insights',this)">💡 Insights & Recommendations</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<div id="section-overview" class="section active fade-in">
+  <div class="exec-hero">
+    <h3>Executive Summary — May 2026</h3>
+    <p>MHC's digital portfolio delivered <strong>10.4M Instagram impressions</strong> and <strong>7.96M Facebook impressions</strong> across 16 pages each. Paid lead campaigns generated <strong>1,774 leads</strong> at an average CPL of <strong>₹108</strong>, with Vels Aviation achieving the best CPL at ₹42. Reach campaigns delivered <strong>13.77M impressions</strong> across 12 accounts at ~₹3,000 each — exceptional cost efficiency. LinkedIn saw strong growth with MH Cockpit adding 584 followers. MH Connekt launched in May as a new LinkedIn property.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total IG Impressions</div>
+      <div class="kpi-value">10.4M</div>
+      <div class="kpi-sub">Across 16 pages</div>
+      <div class="kpi-badge up">↑ Strong organic reach</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total IG Reach</div>
+      <div class="kpi-value">8.64M</div>
+      <div class="kpi-sub">Unique users reached</div>
+      <div class="kpi-badge up">↑ High reach efficiency</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total FB Impressions</div>
+      <div class="kpi-value">7.96M</div>
+      <div class="kpi-sub">Across 16 pages</div>
+      <div class="kpi-badge neutral">→ Paid-driven</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Total Leads (Paid)</div>
+      <div class="kpi-value">1,774</div>
+      <div class="kpi-sub">From 37 lead ad campaigns</div>
+      <div class="kpi-badge warn">Avg CPL ₹108</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Total Ad Spend</div>
+      <div class="kpi-value">₹2.27L</div>
+      <div class="kpi-sub">Lead + Reach campaigns</div>
+      <div class="kpi-badge warn">₹1.92L lead · ₹0.36L reach</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Best CPL (Vels Aviation)</div>
+      <div class="kpi-value">₹42</div>
+      <div class="kpi-sub">352 leads generated</div>
+      <div class="kpi-badge up">↑ Benchmark performer</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">LinkedIn New Followers</div>
+      <div class="kpi-value">667</div>
+      <div class="kpi-sub">Across 4 pages incl. new MH Connekt</div>
+      <div class="kpi-badge up">↑ MH Cockpit +584</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Total IG New Followers</div>
+      <div class="kpi-value">2,013</div>
+      <div class="kpi-sub">Crescent Aviation led with +636</div>
+      <div class="kpi-badge up">↑ Organic growth</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Top Instagram Pages by Impressions</div>
+      <div class="chart-box"><canvas id="ov-ig-imp"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Lead Ad Spend by Account (₹)</div>
+      <div class="chart-box"><canvas id="ov-spend"></canvas></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Instagram New Followers — Top 8 Pages</div>
+      <div style="padding-top:8px">
+        <div class="progress-item"><div class="progress-label"><span class="name">Crescent Aviation</span><span class="val">636</span></div><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Vels Aviation</span><span class="val">471</span></div><div class="progress-track"><div class="progress-fill" style="width:74%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">MH Cockpit</span><span class="val">291</span></div><div class="progress-track"><div class="progress-fill" style="width:46%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Alliance Aviation</span><span class="val">159</span></div><div class="progress-track"><div class="progress-fill gold" style="width:25%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Kalasalingam</span><span class="val">125</span></div><div class="progress-track"><div class="progress-fill gold" style="width:20%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Vels Cognition</span><span class="val">90</span></div><div class="progress-track"><div class="progress-fill" style="width:14%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Bharath Aviation</span><span class="val">75</span></div><div class="progress-track"><div class="progress-fill" style="width:12%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">Sanskriti Aviation</span><span class="val">53</span></div><div class="progress-track"><div class="progress-fill" style="width:8%"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Lead Distribution by Account</div>
+      <div class="chart-box"><canvas id="ov-leads-doughnut"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Strategic Snapshot — May 2026</div>
+    <div class="swot-grid">
+      <div class="swot-box s">
+        <h4>✅ Strengths</h4>
+        <ul>
+          <li>Alliance Aviation: 9,95,125 IG reach with just 3 posts</li>
+          <li>Vels Aviation: Best overall IG impressions (20.2L)</li>
+          <li>Crescent Aviation: Highest new IG followers (+636)</li>
+          <li>Vels Aviation: Best-in-portfolio CPL at ₹42</li>
+          <li>MH Cockpit: Dominant LinkedIn with 13,487 followers</li>
+          <li>Reach campaigns: ~₹3K per 10L+ impressions — excellent efficiency</li>
+        </ul>
+      </div>
+      <div class="swot-box w">
+        <h4>⚠️ Weaknesses</h4>
+        <ul>
+          <li>Jamal Aviation: Near-zero FB reach (1 impression only)</li>
+          <li>Bishop Aviation: Only 1,509 IG impressions — lowest engagement</li>
+          <li>TAN: 0 new followers on both IG and FB</li>
+          <li>Bharath Cognition Leads: Highest CPL at ₹321 (50 leads only)</li>
+          <li>MH Cognition/Intellect: YouTube inactive (0 new videos)</li>
+          <li>FB follower base weak across aviation portfolio</li>
+        </ul>
+      </div>
+      <div class="swot-box o">
+        <h4>🚀 Opportunities</h4>
+        <ul>
+          <li>Sasurie Aviation: 7.52L IG reach with 0 new followers — CTA optimisation</li>
+          <li>Bharath Aviation: 6.8L reach but only 282 total followers — follow strategy</li>
+          <li>Reallocate Bharath Cognition & Vels Cognition ad budget to top performers</li>
+          <li>YouTube Shorts for MH Cognition and MH Intellect to grow views</li>
+          <li>MH Connekt (new LI page): Early momentum — content consistency key</li>
+        </ul>
+      </div>
+      <div class="swot-box t">
+        <h4>🔺 Risks</h4>
+        <ul>
+          <li>Heavy concentration: Top 3 accounts drive most IG impressions</li>
+          <li>Alliance: ₹58K ad spend — highest single account; CPL ₹197 is above avg</li>
+          <li>Jamal Aviation FB page appears broken or shadow-restricted</li>
+          <li>Bishop Aviation low engagement may indicate poor content-audience fit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSTAGRAM ===== -->
+<div id="section-instagram" class="section fade-in">
+  <div class="section-heading">
+    <h2>📸 Instagram Performance</h2>
+    <p>May 2026 · 16 Pages · Organic Content</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Impressions</div>
+      <div class="kpi-value">10.43M</div>
+      <div class="kpi-sub">All 16 pages combined</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Reach</div>
+      <div class="kpi-value">8.64M</div>
+      <div class="kpi-sub">Unique accounts reached</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">New Followers</div>
+      <div class="kpi-value">2,013</div>
+      <div class="kpi-sub">Net new across portfolio</div>
+      <div class="kpi-badge up">↑ Crescent led +636</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Top Page by Impressions</div>
+      <div class="kpi-value">Vels</div>
+      <div class="kpi-sub">20.22L impressions</div>
+      <div class="kpi-badge warn">3 Videos + 4 Posters</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Top Page by Reach</div>
+      <div class="kpi-value">Alliance</div>
+      <div class="kpi-sub">9.95L reach</div>
+      <div class="kpi-badge up">↑ Highest reach efficiency</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Impressions by Page</div>
+      <div class="chart-box-tall"><canvas id="ig-impressions-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Reach by Page</div>
+      <div class="chart-box-tall"><canvas id="ig-reach-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Full Instagram Pages Performance — May 2026</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Page Name</th>
+            <th>New Followers</th>
+            <th>Total Followers</th>
+            <th>Impressions</th>
+            <th>Reach</th>
+            <th>Content Posted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>Vels Aviation</strong></td><td>471</td><td>4,839</td><td>20,22,010</td><td>9,64,068</td><td>3 Videos, 4 Posters</td><td><span class="badge-tag tag-green">🏆 Top Impressions</span></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Alliance Aviation</strong></td><td>159</td><td>475</td><td>18,38,924</td><td>9,95,125</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-blue">🥇 Top Reach</span></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Crescent Aviation</strong></td><td>636</td><td>3,068</td><td>15,07,482</td><td>9,77,192</td><td>3 Posters</td><td><span class="badge-tag tag-gold">🌟 Top Growth</span></td>
+          </tr>
+          <tr>
+            <td>Vels Cognition</td><td>90</td><td>698</td><td>13,14,806</td><td>7,32,607</td><td>2 Videos, 2 Posters</td><td><span class="badge-tag tag-blue">High Activity</span></td>
+          </tr>
+          <tr>
+            <td>Bharath Cognition</td><td>46</td><td>172</td><td>7,62,518</td><td>9,89,900</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-green">Strong Reach</span></td>
+          </tr>
+          <tr>
+            <td>Kalasalingam</td><td>125</td><td>180</td><td>8,92,686</td><td>6,65,919</td><td>2 Posters</td><td><span class="badge-tag tag-blue">Good Growth</span></td>
+          </tr>
+          <tr>
+            <td>MH Cockpit</td><td>291</td><td>3,076</td><td>7,19,205</td><td>5,58,345</td><td>3 Videos, 3 Posters</td><td><span class="badge-tag tag-blue">Consistent</span></td>
+          </tr>
+          <tr>
+            <td>Sasurie Cognition</td><td>0</td><td>53</td><td>2,49,769</td><td>7,34,815</td><td>1 Video, 1 Poster</td><td><span class="badge-tag tag-gold">No Followers Gained</span></td>
+          </tr>
+          <tr>
+            <td>Sasurie Aviation</td><td>0</td><td>49</td><td>3,34,647</td><td>7,52,062</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-gold">No Followers Gained</span></td>
+          </tr>
+          <tr>
+            <td>Sanskriti Aviation</td><td>53</td><td>108</td><td>3,80,882</td><td>5,91,433</td><td>2 Posters</td><td><span class="badge-tag tag-blue">Moderate</span></td>
+          </tr>
+          <tr>
+            <td>Bharath Aviation</td><td>75</td><td>282</td><td>3,86,761</td><td>6,80,236</td><td>3 Videos, 1 Poster, 1 Carousel</td><td><span class="badge-tag tag-blue">High Content</span></td>
+          </tr>
+          <tr>
+            <td>MH Cognition</td><td>24</td><td>712</td><td>6,877</td><td>335</td><td>1 Poster</td><td><span class="badge-tag tag-red">Very Low Reach</span></td>
+          </tr>
+          <tr>
+            <td>MH Intellect</td><td>24</td><td>748</td><td>6,562</td><td>106</td><td>1 Video, 1 Poster</td><td><span class="badge-tag tag-red">Very Low Reach</span></td>
+          </tr>
+          <tr>
+            <td>Bishop Aviation</td><td>19</td><td>285</td><td>1,509</td><td>199</td><td>2 Posters</td><td><span class="badge-tag tag-red">⚠️ Low Reach</span></td>
+          </tr>
+          <tr>
+            <td>TAN</td><td>0</td><td>41</td><td>316</td><td>245</td><td>2 Posters</td><td><span class="badge-tag tag-red">⚠️ Inactive</span></td>
+          </tr>
+          <tr>
+            <td>Jamal Aviation</td><td>0</td><td>71</td><td>702</td><td>196</td><td>2 Posters</td><td><span class="badge-tag tag-red">⚠️ Very Low</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="tfoot">
+            <td><strong>TOTAL</strong></td><td><strong>2,013</strong></td><td>—</td><td><strong>1,04,25,656</strong></td><td><strong>86,42,783</strong></td><td>—</td><td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon blue">📈</div>
+      <div class="insight-body">
+        <h4>Alliance Aviation — Reach Per Post Leader</h4>
+        <p>With only 3 posts, Alliance Aviation achieved 9,95,125 reach — nearly 1M per post on average. This is the highest reach efficiency in the portfolio and a model for content-driven growth.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon green">🌟</div>
+      <div class="insight-body">
+        <h4>Crescent Aviation — Follower Growth Champion</h4>
+        <p>636 new followers in May with 15.07L impressions from just 3 posters. Strong conversion from impressions to follows indicates high audience relevance.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon gold">⚠️</div>
+      <div class="insight-body">
+        <h4>Sasurie Pages — Reach Without Converts</h4>
+        <p>Sasurie Aviation (7.52L reach) and Sasurie Cognition (7.35L reach) both gained 0 new followers despite strong reach. Profile CTAs or bio optimisation needed urgently.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon red">🔴</div>
+      <div class="insight-body">
+        <h4>Bishop, TAN, Jamal — Near-Zero Engagement</h4>
+        <p>These 3 pages posted content but received minimal impressions (under 2,000 combined). Audience size and content strategy need complete review.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FACEBOOK ===== -->
+<div id="section-facebook" class="section fade-in">
+  <div class="section-heading">
+    <h2>📘 Facebook Performance</h2>
+    <p>May 2026 · 16 Pages · Organic + Paid Boosted</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total FB Impressions</div>
+      <div class="kpi-value">7.96M</div>
+      <div class="kpi-sub">All 16 pages combined</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total FB Reach</div>
+      <div class="kpi-value">5.04M</div>
+      <div class="kpi-sub">Unique accounts reached</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">New Followers</div>
+      <div class="kpi-value">81</div>
+      <div class="kpi-sub">Very low vs IG (2,013)</div>
+      <div class="kpi-badge down">↓ Weak follower growth</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Top Page — Vels Aviation</div>
+      <div class="kpi-value">15.66L</div>
+      <div class="kpi-sub">FB impressions, 8.3L reach</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Top Page — Crescent</div>
+      <div class="kpi-value">14.36L</div>
+      <div class="kpi-sub">FB impressions, 9.75L reach</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Impressions by Page</div>
+      <div class="chart-box-tall"><canvas id="fb-impressions-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Reach by Page</div>
+      <div class="chart-box-tall"><canvas id="fb-reach-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Full Facebook Pages Performance — May 2026</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Page Name</th>
+            <th>New Followers</th>
+            <th>Total Followers</th>
+            <th>Impressions</th>
+            <th>Reach</th>
+            <th>Content Posted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>Vels Aviation</strong></td><td>7</td><td>562</td><td>15,66,262</td><td>8,29,683</td><td>3 Videos, 4 Posters</td><td><span class="badge-tag tag-green">🏆 Top Impressions</span></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Crescent Aviation</strong></td><td>5</td><td>125</td><td>14,35,910</td><td>9,75,165</td><td>3 Posters</td><td><span class="badge-tag tag-blue">🥇 Top Reach</span></td>
+          </tr>
+          <tr>
+            <td>Alliance Aviation</td><td>4</td><td>43</td><td>14,24,854</td><td>8,89,637</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-blue">Strong</span></td>
+          </tr>
+          <tr>
+            <td>Vels Cognition</td><td>3</td><td>68</td><td>12,09,092</td><td>6,81,676</td><td>2 Videos, 2 Posters</td><td><span class="badge-tag tag-blue">Good</span></td>
+          </tr>
+          <tr>
+            <td>Bharath Cognition</td><td>7</td><td>51</td><td>6,12,016</td><td>4,92,863</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-blue">Moderate</span></td>
+          </tr>
+          <tr>
+            <td>Kalasalingam</td><td>2</td><td>16</td><td>3,93,687</td><td>2,20,279</td><td>2 Posters</td><td><span class="badge-tag tag-blue">Moderate</span></td>
+          </tr>
+          <tr>
+            <td>Sasurie Cognition</td><td>0</td><td>1</td><td>2,24,569</td><td>1,84,803</td><td>1 Video, 1 Poster</td><td><span class="badge-tag tag-gold">No Followers</span></td>
+          </tr>
+          <tr>
+            <td>Sasurie Aviation</td><td>1</td><td>3</td><td>2,09,428</td><td>1,77,231</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-gold">Very Low Base</span></td>
+          </tr>
+          <tr>
+            <td>MH Cockpit</td><td>9</td><td>564</td><td>3,12,733</td><td>1,98,361</td><td>3 Videos, 3 Posters</td><td><span class="badge-tag tag-blue">Top FB Page</span></td>
+          </tr>
+          <tr>
+            <td>Bharath Aviation</td><td>5</td><td>55</td><td>3,63,139</td><td>2,60,534</td><td>3 Videos, 1 Poster, 1 Carousel</td><td><span class="badge-tag tag-blue">Active</span></td>
+          </tr>
+          <tr>
+            <td>Sanskriti Aviation</td><td>4</td><td>108</td><td>2,03,527</td><td>1,27,535</td><td>2 Posters</td><td><span class="badge-tag tag-gold">Low Reach</span></td>
+          </tr>
+          <tr>
+            <td>MH Cognition</td><td>3</td><td>182</td><td>47</td><td>31</td><td>1 Poster</td><td><span class="badge-tag tag-red">⚠️ Near Zero</span></td>
+          </tr>
+          <tr>
+            <td>MH Intellect</td><td>1</td><td>57</td><td>68</td><td>18</td><td>1 Video, 1 Poster</td><td><span class="badge-tag tag-red">⚠️ Near Zero</span></td>
+          </tr>
+          <tr>
+            <td>Bishop Aviation</td><td>1</td><td>106</td><td>3</td><td>3</td><td>1 Video, 2 Posters</td><td><span class="badge-tag tag-red">⚠️ Broken?</span></td>
+          </tr>
+          <tr>
+            <td>TAN</td><td>0</td><td>1</td><td>13</td><td>12</td><td>2 Posters</td><td><span class="badge-tag tag-red">⚠️ Inactive</span></td>
+          </tr>
+          <tr>
+            <td>Jamal Aviation</td><td>29</td><td>240</td><td>1</td><td>1</td><td>2 Posters</td><td><span class="badge-tag tag-red">⚠️ Page Restricted?</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="tfoot">
+            <td><strong>TOTAL</strong></td><td><strong>81</strong></td><td>—</td><td><strong>79,55,349</strong></td><td><strong>50,37,832</strong></td><td>—</td><td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon red">🚨</div>
+      <div class="insight-body">
+        <h4>Jamal Aviation — Possible Page Restriction</h4>
+        <p>2 posters published but only 1 impression and 1 reach recorded. This indicates the page may be restricted, shadow-banned, or have a technical issue. Immediate investigation required.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon red">🔴</div>
+      <div class="insight-body">
+        <h4>Bishop, MH Cognition, MH Intellect — Broken FB Presence</h4>
+        <p>Combined FB impressions under 100 despite content being posted. These pages likely need page health review, audience rebuild, or should be deprioritised on FB.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon gold">⚠️</div>
+      <div class="insight-body">
+        <h4>FB Follower Base — Portfolio-Wide Weakness</h4>
+        <p>Only 81 new FB followers vs 2,013 on Instagram. Most aviation pages have under 600 total followers on FB. FB growth strategy needs a dedicated push or paid boosting.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon blue">📊</div>
+      <div class="insight-body">
+        <h4>Vels + Crescent + Alliance — FB Powerhouse Trio</h4>
+        <p>These 3 pages contribute 5.23M of the 7.96M total FB impressions (66%). Replicating their content approach across weaker pages could lift portfolio-wide FB performance significantly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LINKEDIN ===== -->
+<div id="section-linkedin" class="section fade-in">
+  <div class="section-heading">
+    <h2>💼 LinkedIn Performance</h2>
+    <p>May 2026 · 4 Pages · Professional Network</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Impressions</div>
+      <div class="kpi-value">31,110</div>
+      <div class="kpi-sub">Across 4 LinkedIn pages</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Reach</div>
+      <div class="kpi-value">14,219</div>
+      <div class="kpi-sub">Unique professional reach</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">New Followers</div>
+      <div class="kpi-value">667</div>
+      <div class="kpi-sub">MH Cockpit alone: 584</div>
+      <div class="kpi-badge up">↑ Strong LI growth</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">MH Cockpit Total</div>
+      <div class="kpi-value">13,487</div>
+      <div class="kpi-sub">Largest LI page, +584 this month</div>
+      <div class="kpi-badge up">↑ Dominant presence</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">MH Connekt — NEW</div>
+      <div class="kpi-value">43</div>
+      <div class="kpi-sub">New account, launched May 2026</div>
+      <div class="kpi-badge neutral">→ Promising start</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>LinkedIn Pages Performance — May 2026</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Page Name</th>
+            <th>New Followers</th>
+            <th>Total Followers</th>
+            <th>Impressions</th>
+            <th>Reach</th>
+            <th>Page Views</th>
+            <th>Content Posted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>MH Cockpit</strong></td><td>584</td><td>13,487</td><td>25,534</td><td>11,064</td><td>2,001</td><td>Blog 8, Video 1, Poster 15</td><td><span class="badge-tag tag-green">🏆 Market Leader</span></td>
+          </tr>
+          <tr>
+            <td>MH Cognition</td><td>24</td><td>1,782</td><td>1,765</td><td>837</td><td>417</td><td>Blog 8, Post 1</td><td><span class="badge-tag tag-blue">Growing</span></td>
+          </tr>
+          <tr>
+            <td>MH Intellect</td><td>16</td><td>938</td><td>2,417</td><td>1,523</td><td>142</td><td>Blog 9</td><td><span class="badge-tag tag-blue">Active</span></td>
+          </tr>
+          <tr>
+            <td>MH Connekt</td><td>43</td><td>19</td><td>1,394</td><td>795</td><td>34</td><td>Blog 5</td><td><span class="badge-tag tag-purple">🆕 New Account</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="tfoot">
+            <td><strong>TOTAL</strong></td><td><strong>667</strong></td><td><strong>16,226</strong></td><td><strong>31,110</strong></td><td><strong>14,219</strong></td><td><strong>2,594</strong></td><td>—</td><td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>LinkedIn Follower Distribution</div>
+      <div class="chart-box"><canvas id="li-followers-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>New Followers This Month</div>
+      <div style="padding-top:8px">
+        <div class="progress-item"><div class="progress-label"><span class="name">MH Cockpit</span><span class="val">584</span></div><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">MH Connekt (New)</span><span class="val">43</span></div><div class="progress-track"><div class="progress-fill gold" style="width:7.4%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">MH Cognition</span><span class="val">24</span></div><div class="progress-track"><div class="progress-fill" style="width:4.1%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span class="name">MH Intellect</span><span class="val">16</span></div><div class="progress-track"><div class="progress-fill" style="width:2.7%"></div></div></div>
+        <hr style="margin:20px 0;border:none;border-top:1px solid var(--border)">
+        <p style="font-size:13px;color:var(--muted);line-height:1.6"><strong style="color:var(--ink)">MH Cockpit dominates</strong> with 87.6% of all new LinkedIn followers this month. Its 24 posts (Blogs + Video + Posters) across the month show the highest content volume on LinkedIn.</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6">MH Connekt, as a brand-new account, added 43 followers in its first month — a promising launch showing genuine audience interest.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon blue">💼</div>
+      <div class="insight-body">
+        <h4>MH Cockpit — LinkedIn Authority</h4>
+        <p>13,487 total followers with 2,001 page views and 25,534 impressions. With 24 pieces of content posted (blogs, videos, posters), MH Cockpit is a thought-leadership engine in the aviation education space.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon purple">🆕</div>
+      <div class="insight-body">
+        <h4>MH Connekt — Strong Launch</h4>
+        <p>New account opened in May 2026 already has 43 followers with 5 blogs posted. Early engagement signals (795 reach from 1,394 impressions = 57% reach rate) are healthy for a new page.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon gold">📊</div>
+      <div class="insight-body">
+        <h4>MH Intellect — High Reach Rate</h4>
+        <p>2,417 impressions with 1,523 reach = 63% reach rate, highest in the portfolio. Content resonates well with the target audience. Increasing post frequency could accelerate follower growth.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAID ADS ===== -->
+<div id="section-ads" class="section fade-in">
+  <div class="section-heading">
+    <h2>🎯 Paid Ad Campaigns</h2>
+    <p>May 2026 · Facebook & Instagram · Lead + Reach Campaigns</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card gold">
+      <div class="kpi-label">Total Lead Ad Spend</div>
+      <div class="kpi-value">₹1.92L</div>
+      <div class="kpi-sub">₹1,91,792.39 across 37 ads</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Total Leads Generated</div>
+      <div class="kpi-value">1,774</div>
+      <div class="kpi-sub">From 9 account campaigns</div>
+      <div class="kpi-badge up">↑ Strong volume</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Average CPL</div>
+      <div class="kpi-value">₹108</div>
+      <div class="kpi-sub">Portfolio average</div>
+      <div class="kpi-badge up">↑ Below ₹150 target</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Best CPL Account</div>
+      <div class="kpi-value">Vels Avn</div>
+      <div class="kpi-sub">₹42 per lead · 352 leads</div>
+      <div class="kpi-badge up">↑ Portfolio benchmark</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Reach Ad Spend</div>
+      <div class="kpi-value">₹35,669</div>
+      <div class="kpi-sub">13 campaigns, 13 accounts</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Reach Ad Impressions</div>
+      <div class="kpi-value">13.77M</div>
+      <div class="kpi-sub">~₹2.59 per 1000 impressions</div>
+      <div class="kpi-badge up">↑ Exceptional efficiency</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Cost Per Lead (CPL) by Account — ₹</div>
+      <div class="chart-box-tall"><canvas id="cpl-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Leads Generated by Account</div>
+      <div class="chart-box-tall"><canvas id="leads-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-label">Lead Ad Campaigns — Detail</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>No. of Ads</th>
+          <th>Impressions</th>
+          <th>Reach</th>
+          <th>Leads</th>
+          <th>Amount Spent (₹)</th>
+          <th>CPL (₹)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>Lead - Vels Aviation</strong></td><td>4</td><td>4,18,228</td><td>2,14,394</td><td><strong>352</strong></td><td>14,801.63</td><td><strong>42.05</strong></td><td><span class="badge-tag tag-green">🏆 Best CPL</span></td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Lead - Crescent</strong></td><td>2</td><td>3,30,842</td><td>1,73,468</td><td><strong>237</strong></td><td>11,200.51</td><td><strong>47.26</strong></td><td><span class="badge-tag tag-green">🥇 Excellent</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Bharath Aviation</td><td>4</td><td>2,11,573</td><td>1,19,637</td><td>206</td><td>15,951.33</td><td>77.43</td><td><span class="badge-tag tag-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Kalasalingam</td><td>4</td><td>4,44,062</td><td>1,79,571</td><td>293</td><td>27,816.08</td><td>94.93</td><td><span class="badge-tag tag-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Sanskriti</td><td>4</td><td>1,45,863</td><td>76,898</td><td>121</td><td>11,724.01</td><td>96.89</td><td><span class="badge-tag tag-blue">Acceptable</span></td>
+        </tr>
+        <tr>
+          <td>Lead - CPL</td><td>3</td><td>1,47,173</td><td>64,372</td><td>119</td><td>14,537.02</td><td>122.16</td><td><span class="badge-tag tag-gold">Above Avg</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Alliance</td><td>8</td><td>5,16,764</td><td>2,04,825</td><td>298</td><td>58,671.27</td><td>196.88</td><td><span class="badge-tag tag-gold">⚠️ High Spend</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Vels Cognition</td><td>5</td><td>1,55,662</td><td>90,301</td><td>98</td><td>21,032.93</td><td>214.62</td><td><span class="badge-tag tag-red">High CPL</span></td>
+        </tr>
+        <tr>
+          <td>Lead - Bharath Cognition</td><td>3</td><td>1,17,582</td><td>61,080</td><td>50</td><td>16,057.61</td><td>321.15</td><td><span class="badge-tag tag-red">⚠️ Worst CPL</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="tfoot">
+          <td><strong>TOTAL</strong></td><td><strong>37</strong></td><td><strong>24,87,749</strong></td><td><strong>11,84,546</strong></td><td><strong>1,774</strong></td><td><strong>1,91,792.39</strong></td><td><strong>108.11</strong></td><td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="section-label" style="margin-top:32px">Reach Ad Campaigns — Detail</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>No. of Ads</th>
+          <th>Impressions</th>
+          <th>Reach</th>
+          <th>Amount Spent (₹)</th>
+          <th>CPM (₹)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>Reach - Bharath Cognition</strong></td><td>1</td><td>14,58,582</td><td>10,49,545</td><td>3,099.82</td><td>2.12</td><td><span class="badge-tag tag-green">🏆 Best Reach</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Vels Aviation</td><td>1</td><td>13,72,401</td><td>7,23,279</td><td>3,093.38</td><td>2.25</td><td><span class="badge-tag tag-blue">Strong</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Alliance</td><td>1</td><td>12,94,643</td><td>8,63,010</td><td>3,059.86</td><td>2.36</td><td><span class="badge-tag tag-blue">Strong</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Sasurie Aviation</td><td>1</td><td>13,16,236</td><td>8,85,185</td><td>3,096.99</td><td>2.35</td><td><span class="badge-tag tag-blue">Strong</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Sasurie Cognition</td><td>1</td><td>13,12,856</td><td>8,70,774</td><td>3,099.19</td><td>2.36</td><td><span class="badge-tag tag-blue">Strong</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Bharath Aviation</td><td>1</td><td>12,90,548</td><td>7,54,335</td><td>3,098.68</td><td>2.40</td><td><span class="badge-tag tag-blue">Strong</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Vels Cognition</td><td>1</td><td>12,00,774</td><td>6,68,537</td><td>3,058.88</td><td>2.55</td><td><span class="badge-tag tag-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Kalasalingam</td><td>1</td><td>11,52,296</td><td>6,72,679</td><td>3,062.55</td><td>2.66</td><td><span class="badge-tag tag-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Reach - CPL</td><td>1</td><td>12,06,794</td><td>5,19,574</td><td>3,096.22</td><td>2.56</td><td><span class="badge-tag tag-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Crescent</td><td>1</td><td>11,36,042</td><td>8,75,961</td><td>2,511.44</td><td>2.21</td><td><span class="badge-tag tag-green">Efficient + 6 Leads</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Sanskriti</td><td>1</td><td>9,90,873</td><td>6,15,834</td><td>3,103.47</td><td>3.13</td><td><span class="badge-tag tag-gold">Moderate</span></td>
+        </tr>
+        <tr>
+          <td>Reach - Job Post</td><td>2</td><td>37,258</td><td>25,952</td><td>2,288.86</td><td>61.43</td><td><span class="badge-tag tag-red">⚠️ Very High CPM</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="tfoot">
+          <td><strong>TOTAL</strong></td><td><strong>13</strong></td><td><strong>1,37,69,303</strong></td><td><strong>85,24,665</strong></td><td><strong>35,669.34</strong></td><td><strong>2.59</strong></td><td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon green">💰</div>
+      <div class="insight-body">
+        <h4>Vels Aviation — Benchmark Lead Performer</h4>
+        <p>₹42 CPL with 352 leads is the portfolio's gold standard. 4 ads generated the most leads at the lowest cost. This ad structure should be replicated as a template for other accounts.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon red">🔴</div>
+      <div class="insight-body">
+        <h4>Bharath Cognition — Immediate Budget Review</h4>
+        <p>₹321 CPL is 3x the portfolio average. Only 50 leads from ₹16,057 spend. Ads creative, targeting, and landing page need urgent review or budget should be reallocated to Vels/Crescent.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon gold">⚠️</div>
+      <div class="insight-body">
+        <h4>Alliance — Highest Spend, Mid-Tier CPL</h4>
+        <p>₹58,671 spent (30.6% of total lead budget) for ₹197 CPL. While 298 leads is respectable, the high spend warrants testing a reduced budget with more efficient ad sets before scaling.</p>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon blue">📡</div>
+      <div class="insight-body">
+        <h4>Reach Campaigns — Outstanding Efficiency</h4>
+        <p>13.77M impressions for ₹35,669 = ₹2.59 CPM. Each campaign spent ~₹3,000 to reach 1M+ people. The Job Post campaign at ₹61 CPM is a significant outlier — this format should be avoided or optimised.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GMB & YOUTUBE ===== -->
+<div id="section-gmb" class="section fade-in">
+  <div class="section-heading">
+    <h2>📍 Google & YouTube Performance</h2>
+    <p>May 2026 · Google My Business + YouTube Channels</p>
+  </div>
+
+  <div class="two-col">
+    <!-- GMB -->
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Google My Business — May 2026</div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead>
+              <tr><th>Account</th><th>Reviews</th><th>Rating</th><th>Interactions</th><th>Views</th><th>Website Clicks</th><th>Searches</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><strong>MH Cockpit</strong></td><td>496</td><td>⭐ 4.9</td><td>731</td><td>8,748</td><td>179</td><td>3,676</td>
+              </tr>
+              <tr>
+                <td>MH Cognition</td><td>21</td><td>⭐ 5.0</td><td>54</td><td>504</td><td>10</td><td>267</td>
+              </tr>
+              <tr>
+                <td>MH Intellect</td><td>14</td><td>⭐ 4.9</td><td>89</td><td>132</td><td>0</td><td>18</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="insight-grid" style="margin-top:0">
+        <div class="insight-card">
+          <div class="insight-icon blue">📍</div>
+          <div class="insight-body">
+            <h4>MH Cockpit — GMB Leader</h4>
+            <p>496 reviews at 4.9 stars with 8,748 profile views and 3,676 searches. Strong local SEO signal. 179 website clicks from GMB alone is significant lead source.</p>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon gold">⚠️</div>
+          <div class="insight-body">
+            <h4>MH Intellect — Zero Website Clicks</h4>
+            <p>0 website clicks from GMB despite 132 profile views and 4.9 rating. GMB profile optimisation and CTA review recommended.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YouTube -->
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>YouTube Channels — May 2026</div>
+        <div class="status-grid">
+          <div class="status-item">
+            <div class="label">MH Cockpit Subscribers</div>
+            <div class="val">321</div>
+            <div class="sub">+9 gained / -2 lost this month</div>
+          </div>
+          <div class="status-item">
+            <div class="label">MH Cockpit Views (May)</div>
+            <div class="val">4,882</div>
+            <div class="sub">3 videos published</div>
+          </div>
+          <div class="status-item">
+            <div class="label">MH Cockpit Watch Time</div>
+            <div class="val">18.3 hrs</div>
+            <div class="sub">19,879 impressions</div>
+          </div>
+          <div class="status-item">
+            <div class="label">MH Cognition Subscribers</div>
+            <div class="val">57</div>
+            <div class="sub">0 net change — 0 videos</div>
+          </div>
+          <div class="status-item">
+            <div class="label">MH Intellect Subscribers</div>
+            <div class="val">113</div>
+            <div class="sub">0 net change — 0 videos</div>
+          </div>
+          <div class="status-item">
+            <div class="label">Total YT Impressions</div>
+            <div class="val">20,991</div>
+            <div class="sub">MH Cockpit: 19,879 (95%)</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>MH Cockpit</th><th>MH Cognition</th><th>MH Intellect</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Total Subscribers</td><td>321</td><td>57</td><td>113</td></tr>
+              <tr><td>Total Videos</td><td>122</td><td>41</td><td>51</td></tr>
+              <tr><td>Views (May)</td><td>4,882</td><td>63</td><td>29</td></tr>
+              <tr><td>Watch Time</td><td>~18.3 hrs</td><td>~0.22 hrs</td><td>~0.23 hrs</td></tr>
+              <tr><td>Likes</td><td>83</td><td>0</td><td>0</td></tr>
+              <tr><td>Shares</td><td>15</td><td>0</td><td>1</td></tr>
+              <tr><td>Videos Published (May)</td><td>3</td><td>0</td><td>0</td></tr>
+              <tr><td>Top Traffic Source</td><td>YT Search 38.4%</td><td>YT Channels 81%</td><td>YT Search 62.1%</td></tr>
+              <tr><td>Top Country</td><td>India 89.9%</td><td>India 63.5%</td><td>India 29%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="insight-grid" style="margin-top:0">
+        <div class="insight-card">
+          <div class="insight-icon red">📺</div>
+          <div class="insight-body">
+            <h4>MH Cognition & MH Intellect — YouTube Dormant</h4>
+            <p>0 new videos published by either channel in May. Combined views of only 92. Without consistent uploads, both channels risk losing subscriber relevance entirely.</p>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon blue">🎬</div>
+          <div class="insight-body">
+            <h4>MH Cockpit — Sole YouTube Driver</h4>
+            <p>38.4% of views from YouTube Search shows strong SEO value. With YouTube Advertising contributing 32.6%, there's an opportunity to sync paid ad campaigns with YouTube uploads for compounding reach.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSIGHTS ===== -->
+<div id="section-insights" class="section fade-in">
+  <div class="exec-hero">
+    <h3>Insights & Recommendations — May 2026</h3>
+    <p>Strategic analysis across all channels. <strong>3 critical actions</strong> identified to improve CPL, follower conversion, and YouTube growth. Reach campaigns are operating at exceptional efficiency — maintain and expand. Lead ad budget reallocation from underperformers to top-CPL accounts could save ₹20,000+ monthly while maintaining or growing lead volume.</p>
+  </div>
+
+  <div class="section-label">✅ Strengths</div>
+  <div class="rec-card green">
+    <div class="rec-tag strength">STRENGTH</div>
+    <h4>Reach Campaign Efficiency is Outstanding</h4>
+    <p>12 reach campaigns delivered 13.77M impressions for ₹35,669 at an average CPM of ₹2.59. This is elite-level cost efficiency for the Indian digital market. Maintain current budgets across all 12 accounts and consider adding 2–3 more accounts (Bishop, TAN, MH Cognition) to the reach programme to build brand awareness before lead campaigns.</p>
+  </div>
+  <div class="rec-card green">
+    <div class="rec-tag strength">STRENGTH</div>
+    <h4>Vels Aviation and Crescent Aviation — Dual Lead Ad Champions</h4>
+    <p>Vels Aviation at ₹42 CPL and Crescent at ₹47 CPL are well below the portfolio average of ₹108. Both are producing high-volume, low-cost leads efficiently. Document the ad creative structure, audience targeting, and landing page setup of these two campaigns and create a replicable playbook for other accounts.</p>
+  </div>
+  <div class="rec-card green">
+    <div class="rec-tag strength">STRENGTH</div>
+    <h4>MH Cockpit — LinkedIn Dominance Compounds</h4>
+    <p>584 new LinkedIn followers in a single month at 13,487 total is a rare achievement in the education sector. The combination of 8 blogs, 1 video, and 15 posters shows a high-frequency content engine. This content strategy is a model for MH Cognition and MH Intellect to scale their own LinkedIn presence.</p>
+  </div>
+
+  <div class="section-label" style="margin-top:24px">🚨 Priority Actions</div>
+  <div class="rec-card red">
+    <div class="rec-tag priority">URGENT</div>
+    <h4>Reduce Budget on Bharath Cognition and Vels Cognition Lead Ads</h4>
+    <p>Bharath Cognition (₹321 CPL) and Vels Cognition (₹215 CPL) together spent ₹37,090 for 148 leads — an average of ₹251 per lead. At portfolio-average CPL of ₹108, the same spend would generate ~344 leads. Pause current creative sets, audit targeting, rewrite ad copy, and test new creatives before reactivating. Reallocate ₹20K–25K to Vels Aviation and Crescent expansion budgets in the interim.</p>
+  </div>
+  <div class="rec-card red">
+    <div class="rec-tag priority">URGENT</div>
+    <h4>Investigate Jamal Aviation and Bishop Aviation Facebook Pages</h4>
+    <p>Jamal Aviation recorded 1 impression and 1 reach despite 2 posts published — this is almost certainly a page restriction or algorithm penalty. Bishop Aviation had only 3 impressions from 3 posts. Both pages need immediate Facebook Business Suite health checks. If restricted, initiate appeal processes and suspend posting until resolved to avoid further algorithm penalties.</p>
+  </div>
+  <div class="rec-card red">
+    <div class="rec-tag priority">URGENT</div>
+    <h4>Fix Follower-to-Reach Conversion for Sasurie Pages</h4>
+    <p>Sasurie Aviation (7.52L IG reach, 0 new followers) and Sasurie Cognition (7.35L IG reach, 0 new followers) have a critical conversion gap. Reaching ~1.5M people without converting a single follower indicates profile CTAs, bio, highlights, or content quality need urgent attention. A/B test profile bios, add a clear "Follow for Aviation Updates" story CTA, and ensure the first 9 grid posts are visually compelling and value-driven.</p>
+  </div>
+
+  <div class="section-label" style="margin-top:24px">🚀 Opportunities</div>
+  <div class="rec-card gold">
+    <div class="rec-tag opportunity">OPPORTUNITY</div>
+    <h4>Activate YouTube Shorts for MH Cognition and MH Intellect</h4>
+    <p>Both channels have 0 new videos in May and combined views of only 92. YouTube Shorts (under 60 seconds) require minimal production effort and can be repurposed from existing Instagram reels. A commitment of 2–3 Shorts per week per channel for 60 days could restore algorithm visibility, grow subscribers, and create a content flywheel that supports organic discovery.</p>
+  </div>
+  <div class="rec-card gold">
+    <div class="rec-tag opportunity">OPPORTUNITY</div>
+    <h4>Replicate Alliance Aviation's Content Formula Across Low-Reach Pages</h4>
+    <p>Alliance Aviation achieved 9,95,125 IG reach with only 3 posts (1 Video + 2 Posters). Analyse what differentiates this content (creative quality, timing, hashtag strategy, reel engagement) and create a replication guide for Bishop Aviation, TAN, MH Cognition, and MH Intellect pages that are currently underperforming.</p>
+  </div>
+  <div class="rec-card">
+    <div class="rec-tag optimize">OPTIMISE</div>
+    <h4>Scale MH Connekt LinkedIn Momentum</h4>
+    <p>MH Connekt opened in May 2026 and already has 43 followers with a 57% reach rate (strong for a new page). To maintain momentum: post minimum 8 blogs per month (match MH Cockpit frequency), add 1 short-form video per week, and engage actively with comments in the first 2 hours of each post going live to signal relevance to LinkedIn's algorithm.</p>
+  </div>
+  <div class="rec-card">
+    <div class="rec-tag optimize">OPTIMISE</div>
+    <h4>Add Reach Ads for Bishop Aviation, TAN, and MH Cognition</h4>
+    <p>At just ~₹3,000 per campaign for 10L+ impressions, adding these 3 accounts to the reach programme would cost only ₹9,000/month and could significantly lift brand awareness before organic growth strategies take hold. The organic + paid combination that works for Vels and Alliance should be extended to underperforming pages.</p>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">
+  <strong>MHC Digital Media — Social Media Performance Report</strong> &nbsp;|&nbsp;
+  Reporting Period: 01 May 2026 – 31 May 2026 &nbsp;|&nbsp;
+  Prepared by MHC Digital Media Team &nbsp;|&nbsp;
+  Confidential — For Internal Use Only
+</div>
+
+<script>
+Chart.defaults.font.family = 'DM Sans';
+Chart.defaults.color = '#6b7a99';
+
+const BLUE = '#0048a8';
+const BLUE_LIGHT = '#1a6aff';
+const GOLD = '#f0b429';
+const GREEN = '#00c37a';
+const RED = '#ff4757';
+const MUTED = '#6b7a99';
+const COLORS = ['#0048a8','#1a6aff','#f0b429','#00c37a','#ff4757','#7c3aed','#0891b2','#d97706','#059669','#dc2626','#0ea5e9','#f59e0b'];
+
+const chartInstances = {};
+function destroyChart(id) { if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; } }
+
+function mkBar(id, labels, data, label, colors, fmtCurrency) {
+  destroyChart(id);
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  chartInstances[id] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label, data, backgroundColor: colors || COLORS.slice(0, data.length), borderRadius: 6, borderSkipped: false }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => fmtCurrency ? ' ₹' + ctx.parsed.y.toLocaleString('en-IN') : ' ' + ctx.parsed.y.toLocaleString('en-IN') } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 35, font: { size: 10 } } },
+        y: { grid: { color: '#f0f4ff' }, ticks: { callback: v => v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v >= 1e3 ? (v/1e3).toFixed(0)+'K' : v } }
+      }
+    }
+  });
+}
+
+function mkHBar(id, labels, data, label, colors, fmtCurrency) {
+  destroyChart(id);
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  chartInstances[id] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label, data, backgroundColor: colors || BLUE, borderRadius: 6, borderSkipped: false }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => fmtCurrency ? ' ₹' + ctx.parsed.x.toLocaleString('en-IN') : ' ' + ctx.parsed.x.toLocaleString('en-IN') } }
+      },
+      scales: {
+        x: { grid: { color: '#f0f4ff' }, ticks: { callback: v => v >= 1e3 ? (v/1e3).toFixed(0)+'K' : v } },
+        y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+function mkDoughnut(id, labels, data, colors) {
+  destroyChart(id);
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  chartInstances[id] = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: colors || COLORS, borderWidth: 2, borderColor: '#fff' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 10, font: { size: 10 } } },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.parsed.toLocaleString('en-IN') + ' leads' } }
+      }
+    }
+  });
+}
+
+function renderCharts(section) {
+  if (section === 'overview') {
+    mkBar('ov-ig-imp',
+      ['Vels Avn','Alliance Avn','Crescent Avn','Vels Cogn','Bharath Cogn','Kalasalingam','MH Cockpit','Sasurie Avn','Sasurie Cogn'],
+      [2022010, 1838924, 1507482, 1314806, 762518, 892686, 719205, 334647, 249769],
+      'Impressions', COLORS
+    );
+    mkHBar('ov-spend',
+      ['Lead - Alliance','Lead - Kalasalingam','Lead - Vels Cognition','Lead - Bharath Aviation','Lead - Bharath Cognition','Lead - Sanskriti','Lead - CPL','Lead - Vels Aviation','Lead - Crescent'],
+      [58671, 27816, 21033, 15951, 16058, 11724, 14537, 14802, 11201],
+      'Spend (₹)', [RED,GOLD,GOLD,BLUE,RED,BLUE,BLUE,GREEN,GREEN], true
+    );
+    mkDoughnut('ov-leads-doughnut',
+      ['Vels Aviation','Alliance','Kalasalingam','Bharath Aviation','Crescent','Sanskriti','CPL','Vels Cognition','Bharath Cognition'],
+      [352, 298, 293, 206, 237, 121, 119, 98, 50],
+      COLORS
+    );
+  }
+  if (section === 'instagram') {
+    mkBar('ig-impressions-chart',
+      ['Vels Avn','Alliance Avn','Crescent Avn','Vels Cogn','Bharath Cogn','Kalasalingam','MH Cockpit','Bharath Avn','Sasurie Avn','Sanskriti Avn','Sasurie Cogn'],
+      [2022010, 1838924, 1507482, 1314806, 762518, 892686, 719205, 386761, 334647, 380882, 249769],
+      'Impressions',
+      [BLUE,BLUE_LIGHT,GOLD,BLUE,BLUE,GREEN,BLUE,BLUE,MUTED,MUTED,MUTED]
+    );
+    mkBar('ig-reach-chart',
+      ['Alliance Avn','Bharath Cogn','Crescent Avn','Vels Avn','Vels Cogn','Sasurie Avn','Sasurie Cogn','Kalasalingam','Bharath Avn','MH Cockpit','Sanskriti Avn'],
+      [995125, 989900, 977192, 964068, 732607, 752062, 734815, 665919, 680236, 558345, 591433],
+      'Reach',
+      [BLUE_LIGHT,GREEN,GOLD,BLUE,BLUE,MUTED,MUTED,GREEN,BLUE,BLUE,MUTED]
+    );
+  }
+  if (section === 'facebook') {
+    mkBar('fb-impressions-chart',
+      ['Vels Avn','Crescent Avn','Alliance Avn','Vels Cogn','Bharath Cogn','Bharath Avn','Kalasalingam','MH Cockpit','Sasurie Cogn','Sasurie Avn','Sanskriti Avn'],
+      [1566262, 1435910, 1424854, 1209092, 612016, 363139, 393687, 312733, 224569, 209428, 203527],
+      'Impressions',
+      [BLUE,BLUE_LIGHT,GOLD,BLUE,BLUE,GREEN,BLUE,BLUE,MUTED,MUTED,MUTED]
+    );
+    mkBar('fb-reach-chart',
+      ['Crescent Avn','Alliance Avn','Vels Avn','Vels Cogn','Bharath Cogn','Bharath Avn','MH Cockpit','Kalasalingam','Sasurie Cogn','Sasurie Avn','Sanskriti Avn'],
+      [975165, 889637, 829683, 681676, 492863, 260534, 198361, 220279, 184803, 177231, 127535],
+      'Reach',
+      [BLUE,BLUE_LIGHT,GOLD,BLUE,BLUE,GREEN,BLUE,BLUE,MUTED,MUTED,MUTED]
+    );
+  }
+  if (section === 'linkedin') {
+    mkDoughnut('li-followers-chart',
+      ['MH Cockpit (13,487)','MH Cognition (1,782)','MH Intellect (938)','MH Connekt (19)'],
+      [13487, 1782, 938, 19],
+      [BLUE, BLUE_LIGHT, GOLD, GREEN]
+    );
+  }
+  if (section === 'ads') {
+    mkBar('cpl-chart',
+      ['Vels Avn','Crescent','Bharath Avn','Kalasalingam','Sanskriti','CPL Acc.','Alliance','Vels Cogn','Bharath Cogn'],
+      [42.05, 47.26, 77.43, 94.93, 96.89, 122.16, 196.88, 214.62, 321.15],
+      'CPL (₹)',
+      [GREEN, GREEN, BLUE, BLUE, BLUE, GOLD, RED, RED, RED]
+    );
+    mkBar('leads-chart',
+      ['Vels Avn','Alliance','Kalasalingam','Bharath Avn','Crescent','Sanskriti','CPL Acc.','Vels Cogn','Bharath Cogn'],
+      [352, 298, 293, 206, 237, 121, 119, 98, 50],
+      'Leads',
+      COLORS
+    );
+  }
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const sec = document.getElementById('section-' + id);
+  sec.classList.add('active', 'fade-in');
+  if (btn) btn.classList.add('active');
+  setTimeout(() => sec.classList.remove('fade-in'), 500);
+  renderCharts(id);
+}
+
+window.addEventListener('load', () => { renderCharts('overview'); });
+</script>
+</body>
+</html>
